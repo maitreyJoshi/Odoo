@@ -12,7 +12,7 @@
         - Tags and labels
         - Archive notes
     """,
-    'author': 'Mj',
+    'author': 'MineZero',
     'website': '',
     'category': 'Productivity',
     'depends': ['base', 'mail'],
