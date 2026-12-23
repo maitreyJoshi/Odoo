@@ -1,8 +1,10 @@
 # Multi-App Odoo Tabs (`mz_odoo_tab`)
 
-Chrome-style multi-tab navigation for **Odoo 18.0 Community & Enterprise** (`LGPL-3` — **Premium App, Now Free!**). Ready for Odoo.sh & Odoo Apps Store.
+Chrome-style **multi-tab & browser tab navigation** for **Odoo 18.0 Community & Enterprise** (`LGPL-3` — **Premium App, Now Free!**). Open multiple Odoo apps, forms, lists, and records in tabs inside one browser window. Ready for Odoo.sh & Odoo Apps Store.
 
 > **Version Availability:** Odoo 18.0 (Available Now) | **Odoo 17.0 & 19.0 (Coming Soon)**
+
+**Search Keywords:** `multi tab odoo`, `odoo browser tabs`, `chrome style tabs odoo 18`, `open multiple tabs in odoo`, `odoo vertical tabs`, `odoo pinned tabs`, `odoo tab manager`, `mz_odoo_tab`.
 
 ## Key Features
 - **Multi-Tab Backend Navigation:** Open, switch, close, close all (keeping pinned/dirty tabs), and open a new Home tab (App List on Community, Home Menu on Enterprise).
