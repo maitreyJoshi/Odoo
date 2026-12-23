@@ -1,4 +1,4 @@
-# Multi App Odoo Tabs (`mz_odoo_tab`)
+# Multi-App Odoo Tabs (`mz_odoo_tab`)
 
 Chrome-style multi-tab navigation for **Odoo 18.0 Community & Enterprise** (`LGPL-3` — **Premium App, Now Free!**). Ready for Odoo.sh & Odoo Apps Store.
 
