@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 {
-    "name": "MZ Odoo Tab",
+    "name": "Multi App Odoo Tabs",
     "version": "18.0.1.0.0",
     "category": "Productivity/Tools",
     "summary": "Chrome-style multi-tab backend navigation for Odoo 18 Community & Enterprise",
