@@ -1,0 +1,318 @@
+// Docked overlay supporting 4 user-configurable positions: bottom, top, left, right
+.o_wbt_bar {
+    position: fixed;
+    padding: 0 6px;
+    gap: 3px;
+    background: var(--o-wbt-bar-bg, rgba(241, 243, 245, 0.96));
+    backdrop-filter: blur(6px);
+    z-index: 1030;
+
+    // Horizontal: bottom (default)
+    &.o_wbt_bar_bottom {
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 32px;
+        width: 100%;
+        border-top: 1px solid var(--o-wbt-border, #cfd4da);
+        box-shadow: 0 -1px 4px rgba(0, 0, 0, 0.06);
+    }
+
+    // Horizontal: top (at the very top above the Odoo navbar, like Chrome tabs)
+    &.o_wbt_bar_top {
+        left: 0;
+        right: 0;
+        top: 0;
+        height: 32px;
+        width: 100%;
+        border-bottom: 1px solid var(--o-wbt-border, #cfd4da);
+        box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+
+        .o_wbt_fav_popover,
+        .o_wbt_more_popover {
+            bottom: auto;
+            top: 32px;
+        }
+    }
+
+    // Vertical: left or right side strip
+    &.o_wbt_bar_vertical {
+        top: var(--o-wbt-navbar-bottom, 46px);
+        bottom: 0;
+        width: 200px;
+        padding: 6px;
+        flex-direction: column;
+        align-items: stretch !important;
+
+        .o_wbt_strip {
+            flex-direction: column !important;
+            align-items: stretch !important;
+            overflow-x: hidden !important;
+            overflow-y: auto !important;
+            height: auto;
+            width: 100%;
+            gap: 3px;
+        }
+
+        .o_wbt_tab {
+            max-width: none;
+            min-width: 0;
+            flex: 0 0 28px;
+            width: 100%;
+
+            &.o_wbt_tab_pinned {
+                max-width: none;
+                flex: 0 0 28px;
+                justify-content: flex-start;
+                padding: 0 8px;
+            }
+        }
+
+        .o_wbt_actions {
+            justify-content: space-between;
+            border-top: 1px solid var(--o-wbt-border, #cfd4da);
+            padding-top: 4px;
+            width: 100%;
+        }
+
+        .o_wbt_fav_popover {
+            bottom: 32px;
+        }
+    }
+
+    &.o_wbt_bar_left {
+        left: 0;
+        border-right: 1px solid var(--o-wbt-border, #cfd4da);
+        box-shadow: 1px 0 4px rgba(0, 0, 0, 0.06);
+
+        .o_wbt_fav_popover {
+            left: 0;
+            right: auto;
+        }
+    }
+
+    &.o_wbt_bar_right {
+        right: 0;
+        border-left: 1px solid var(--o-wbt-border, #cfd4da);
+        box-shadow: -1px 0 4px rgba(0, 0, 0, 0.06);
+
+        .o_wbt_fav_popover {
+            right: 0;
+            left: auto;
+        }
+    }
+
+    .o_wbt_strip {
+        gap: 3px;
+        height: 100%;
+        scrollbar-width: none;
+        &::-webkit-scrollbar {
+            display: none;
+        }
+    }
+
+    .o_wbt_scroll_btn,
+    .o_wbt_fav_menu_btn,
+    .o_wbt_new_tab_btn,
+    .o_wbt_close_all_btn,
+    .o_wbt_collapse_btn {
+        width: 24px;
+        height: 24px;
+        border-radius: 5px;
+        color: var(--o-wbt-tab-fg, #495057);
+        background: transparent;
+        font-size: 12px;
+
+        &:hover:not(:disabled) {
+            background: var(--o-wbt-tab-hover-bg, rgba(0, 0, 0, 0.08));
+            color: var(--o-wbt-tab-active-fg, #111827);
+        }
+
+        &:disabled {
+            opacity: 0.35;
+        }
+    }
+
+    .o_wbt_close_all_btn:hover:not(:disabled) {
+        background: rgba(220, 53, 69, 0.14);
+        color: #dc3545;
+    }
+
+    .o_wbt_fav_popover {
+        position: absolute;
+        bottom: 32px;
+        right: 0;
+        min-width: 220px;
+        max-width: 300px;
+        max-height: 280px;
+        overflow-y: auto;
+        background: var(--o-wbt-tab-active-bg, #ffffff);
+        color: var(--o-wbt-tab-active-fg, #212529);
+        z-index: 1050;
+
+        .o_wbt_fav_entry {
+            cursor: pointer;
+
+            &:hover {
+                background: var(--o-wbt-tab-hover-bg, rgba(0, 0, 0, 0.06));
+            }
+        }
+    }
+
+    .o_wbt_more_popover {
+        position: fixed;
+        bottom: 36px;
+        width: 200px;
+        background: var(--o-wbt-tab-active-bg, #ffffff);
+        color: var(--o-wbt-tab-active-fg, #212529);
+        z-index: 1060;
+
+        .o_wbt_more_entry {
+            cursor: pointer;
+            color: inherit;
+
+            &:hover {
+                background: var(--o-wbt-tab-hover-bg, rgba(0, 0, 0, 0.06));
+            }
+        }
+
+        .o_wbt_tab_shortcut_menu {
+            padding: 1px 5px;
+            font-size: 10px;
+            font-weight: 600;
+            border-radius: 3px;
+            background: rgba(0, 0, 0, 0.08);
+            color: inherit;
+        }
+    }
+}
+
+// Push Odoo navbar + content cleanly down when Top tabs are shown
+body.o_wbt_pos_top:not(.o_wbt_collapsed) {
+    padding-top: 32px;
+}
+
+body.o_wbt_pos_left:not(.o_wbt_collapsed) .o_action_manager {
+    padding-left: 200px;
+}
+
+body.o_wbt_pos_right:not(.o_wbt_collapsed) .o_action_manager {
+    padding-right: 200px;
+}
+
+.o_wbt_collapsed_pill {
+    position: fixed;
+    z-index: 1030;
+
+    &.o_wbt_pill_bottom {
+        right: 12px;
+        bottom: 8px;
+    }
+
+    &.o_wbt_pill_top {
+        top: 0;
+        left: 50%;
+        transform: translateX(-50%);
+
+        .o_wbt_pill_btn {
+            border-top: none;
+            border-radius: 0 0 10px 10px;
+            height: 20px;
+            padding: 0 12px;
+        }
+    }
+
+    &.o_wbt_pill_left {
+        left: 0;
+        top: 55%;
+        transform: translateY(-50%);
+
+        .o_wbt_pill_btn {
+            border-left: none;
+            border-radius: 0 10px 10px 0;
+            padding: 8px 5px;
+            height: auto;
+            flex-direction: column;
+        }
+    }
+
+    &.o_wbt_pill_right {
+        right: 0;
+        top: 55%;
+        transform: translateY(-50%);
+
+        .o_wbt_pill_btn {
+            border-right: none;
+            border-radius: 10px 0 0 10px;
+            padding: 8px 5px;
+            height: auto;
+            flex-direction: column;
+        }
+    }
+
+    .o_wbt_pill_btn {
+        height: 24px;
+        padding: 0 8px;
+        border-radius: 12px;
+        font-size: 11px;
+        cursor: grab;
+        touch-action: none;
+        user-select: none;
+        background: var(--o-wbt-bar-bg, rgba(241, 243, 245, 0.96));
+        color: var(--o-wbt-tab-active-fg, #212529);
+        border: 1px solid var(--o-wbt-border, #cfd4da);
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.14);
+        opacity: 0.88;
+        transition: opacity 0.15s ease;
+
+        &:hover {
+            opacity: 1;
+        }
+    }
+
+    &.o_wbt_pill_dragging .o_wbt_pill_btn {
+        cursor: grabbing;
+        opacity: 1;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
+    }
+}
+
+// Dark mode compatibility (Odoo 18 color scheme)
+.o_web_client.o_dark_mode,
+[data-bs-theme="dark"] {
+    --o-wbt-bar-bg: rgba(30, 34, 40, 0.96);
+    --o-wbt-tab-bg: transparent;
+    --o-wbt-tab-fg: #adb5bd;
+    --o-wbt-tab-hover-bg: rgba(255, 255, 255, 0.08);
+    --o-wbt-tab-active-bg: #2b3035;
+    --o-wbt-tab-active-fg: #f8f9fa;
+    --o-wbt-border: #3d434a;
+}
+
+// Split-view iframe hides backend chrome cleanly (T42)
+body.o_wbt_split_frame {
+    .o_navbar,
+    .o_wbt_bar,
+    .o_wbt_collapsed_pill {
+        display: none !important;
+    }
+}
+
+// RTL mirror (T44)
+.o_rtl {
+    .o_wbt_scroll_btn .fa-chevron-left,
+    .o_wbt_scroll_btn .fa-chevron-right {
+        transform: scaleX(-1);
+    }
+
+    .o_wbt_bar_bottom .o_wbt_fav_popover,
+    .o_wbt_bar_top .o_wbt_fav_popover {
+        right: auto;
+        left: 0;
+    }
+
+    .o_wbt_pill_bottom {
+        right: auto;
+        left: 12px;
+    }
+}

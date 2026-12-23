@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="mz_odoo_tab.TabBar">
+        <div t-if="isCollapsed"
+             class="o_wbt_collapsed_pill d-print-none"
+             t-att-class="{
+                 ['o_wbt_pill_' + position]: true,
+                 'o_wbt_pill_dragging': uiState.isPillDragging,
+             }"
+             t-att-style="pillStyle"
+             role="region"
+             aria-label="Collapsed tabs bar"
+             t-on-pointerdown="onPillPointerDown">
+            <button type="button"
+                    class="btn btn-sm o_wbt_pill_btn d-flex align-items-center gap-1"
+                    title="Click to show tabs bar (Drag to move)"
+                    aria-label="Show tabs bar"
+                    t-on-click="onPillClick">
+                <i t-att-class="position === 'top' ? 'fa fa-chevron-down' : (position === 'left' ? 'fa fa-chevron-right' : (position === 'right' ? 'fa fa-chevron-left' : 'fa fa-chevron-up'))" aria-hidden="true"/>
+                <span t-esc="tabs.length"/>
+            </button>
+        </div>
+
+        <div t-else=""
+             class="o_wbt_bar d-print-none d-flex align-items-center"
+             t-att-class="barClass"
+             role="region"
+             aria-label="Open tabs">
+            <button t-if="uiState.hasOverflow"
+                    type="button"
+                    class="o_wbt_scroll_btn btn btn-sm border-0 flex-shrink-0"
+                    t-att-disabled="!uiState.canScrollStart"
+                    title="Scroll tabs left"
+                    aria-label="Scroll tabs left"
+                    t-on-click="() => this.scrollStrip(-1)">
+                <i class="fa fa-chevron-left" aria-hidden="true"/>
+            </button>
+
+            <div class="o_wbt_strip d-flex align-items-center flex-grow-1 overflow-x-auto"
+                 t-ref="strip"
+                 role="tablist"
+                 aria-label="Browser tabs">
+                <t t-foreach="tabs" t-as="tab" t-key="tab.id">
+                    <TabItem tab="tab"
+                             isActive="tab.id === activeTabId"
+                             shortcut="tabs.length > 1 ? (shortcutMap[tab.id] || '') : ''"
+                             altPressed="uiState.altPressed"
+                             compactActions="compactActions"
+                             isDragging="uiState.draggedTabId === tab.id"
+                             isDragOver="uiState.dragOverTabId === tab.id"
+                             onSelect="(id, ev) => this.onSelectTab(id, ev)"
+                             onClose="(id) => this.onCloseTab(id)"
+                             onToggleFavorite="(id) => this.onToggleFavorite(id)"
+                             onTogglePin="(id) => this.onTogglePin(id)"
+                             onOpenMoreMenu="(id, rect) => this.onOpenMoreMenu(id, rect)"
+                             onDragStart="(id, ev) => this.onDragStart(id, ev)"
+                             onDragOver="(id, ev) => this.onDragOver(id, ev)"
+                             onDrop="(id, ev) => this.onDrop(id, ev)"
+                             onDragEnd="() => this.onDragEnd()"/>
+                </t>
+            </div>
+
+            <button t-if="uiState.hasOverflow"
+                    type="button"
+                    class="o_wbt_scroll_btn btn btn-sm border-0 flex-shrink-0"
+                    t-att-disabled="!uiState.canScrollEnd"
+                    title="Scroll tabs right"
+                    aria-label="Scroll tabs right"
+                    t-on-click="() => this.scrollStrip(1)">
+                <i class="fa fa-chevron-right" aria-hidden="true"/>
+            </button>
+
+            <div class="o_wbt_actions d-flex align-items-center flex-shrink-0">
+            <div class="o_wbt_fav_wrap position-relative flex-shrink-0">
+                <button type="button"
+                        t-ref="favBtn"
+                        class="o_wbt_fav_menu_btn btn btn-sm border-0 d-flex align-items-center justify-content-center"
+                        t-att-class="{'text-warning': favorites.length}"
+                        title="Favourite tabs"
+                        aria-label="Favourite tabs"
+                        t-on-click="toggleFavoritesMenu">
+                    <i t-att-class="favorites.length ? 'fa fa-star' : 'fa fa-star-o'" aria-hidden="true"/>
+                </button>
+                <div t-if="uiState.showFavorites"
+                     class="o_wbt_fav_popover shadow border rounded py-1"
+                     role="menu"
+                     aria-label="Favourite tabs list">
+                    <div class="px-2 py-1 small fw-semibold text-muted border-bottom">
+                        Favourite Tabs
+                    </div>
+                    <t t-if="!favorites.length">
+                        <div class="px-3 py-2 small text-muted">
+                            No favourite tabs yet. Click the star on a tab to save it.
+                        </div>
+                    </t>
+                    <t t-foreach="favorites" t-as="fav" t-key="fav.url">
+                        <div class="o_wbt_fav_entry d-flex align-items-center gap-2 px-2 py-1"
+                             role="menuitem"
+                             t-on-click="() => this.onOpenFavorite(fav)">
+                            <img t-if="fav.iconData"
+                                 t-att-src="fav.iconData"
+                                 style="width: 14px; height: 14px; object-fit: contain;"
+                                 alt=""/>
+                            <i t-else="" class="oi oi-apps small text-muted" aria-hidden="true"/>
+                            <span class="small text-truncate flex-grow-1" t-esc="fav.title"/>
+                            <button type="button"
+                                    class="btn btn-sm p-0 border-0 text-muted o_wbt_fav_remove"
+                                    title="Remove favourite"
+                                    aria-label="Remove favourite"
+                                    t-on-click="(ev) => this.onRemoveFavorite(fav, ev)">
+                                <i class="oi oi-close" aria-hidden="true"/>
+                            </button>
+                        </div>
+                    </t>
+                </div>
+            </div>
+
+            <button type="button"
+                    class="o_wbt_new_tab_btn btn btn-sm border-0 flex-shrink-0 d-flex align-items-center justify-content-center"
+                    title="New tab (Home)"
+                    aria-label="New tab"
+                    t-on-click="onNewTab">
+                <i class="fa fa-plus" aria-hidden="true"/>
+            </button>
+
+            <button t-if="tabs.length > 1"
+                    type="button"
+                    class="o_wbt_close_all_btn btn btn-sm border-0 flex-shrink-0 d-flex align-items-center justify-content-center"
+                    title="Close all tabs"
+                    aria-label="Close all tabs"
+                    t-on-click="onCloseAllTabs">
+                <i class="oi oi-close" aria-hidden="true"/>
+            </button>
+
+            <button type="button"
+                    class="o_wbt_collapse_btn btn btn-sm border-0 flex-shrink-0 d-flex align-items-center justify-content-center"
+                    title="Hide tabs bar"
+                    aria-label="Hide tabs bar"
+                    t-on-click="toggleCollapse">
+                <i t-att-class="position === 'top' ? 'fa fa-chevron-up' : (position === 'left' ? 'fa fa-chevron-left' : (position === 'right' ? 'fa fa-chevron-right' : 'fa fa-chevron-down'))" aria-hidden="true"/>
+            </button>
+            </div>
+
+            <div t-if="moreMenuTab"
+                 class="o_wbt_more_popover shadow border rounded py-1"
+                 t-att-style="moreMenuStyle"
+                 role="menu"
+                 aria-label="Tab options">
+                <div class="px-2 py-1 small fw-semibold text-muted border-bottom text-truncate"
+                     t-esc="moreMenuTab.title"/>
+                <button type="button"
+                        class="o_wbt_more_entry dropdown-item d-flex align-items-center gap-2 px-2 py-1 small"
+                        role="menuitem"
+                        t-on-click="onMorePinClick">
+                    <i class="fa fa-thumb-tack" aria-hidden="true"/>
+                    <span t-esc="moreMenuTab.isPinned ? 'Unpin tab' : 'Pin tab'"/>
+                </button>
+                <button type="button"
+                        class="o_wbt_more_entry dropdown-item d-flex align-items-center gap-2 px-2 py-1 small"
+                        role="menuitem"
+                        t-on-click="onMoreFavClick">
+                    <i t-att-class="moreMenuTab.isFavorite ? 'fa fa-star text-warning' : 'fa fa-star-o'" aria-hidden="true"/>
+                    <span t-esc="moreMenuTab.isFavorite ? 'Remove favourite' : 'Add to favourites'"/>
+                </button>
+                <button t-if="moreMenuShortcutLabel"
+                        type="button"
+                        class="o_wbt_more_entry dropdown-item d-flex align-items-center justify-content-between gap-2 px-2 py-1 small"
+                        role="menuitem"
+                        t-on-click="onMoreSwitchClick">
+                    <span class="d-flex align-items-center gap-2">
+                        <i class="fa fa-keyboard-o" aria-hidden="true"/>
+                        <span>Shortcut</span>
+                    </span>
+                    <kbd class="o_wbt_tab_shortcut_menu" t-esc="'Alt+' + moreMenuShortcutLabel"/>
+                </button>
+            </div>
+        </div>
+    </t>
+</templates>

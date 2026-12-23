@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MZ Odoo Tab - Chrome-Style Multi-Tab Navigation for Odoo 18</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .walkthrough-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            margin: 0 0 40px;
+        }
+
+        @media (max-width: 768px) {
+            .walkthrough-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .zoom-card {
+            background-color: #F5F3FF;
+            padding: 24px;
+            border-radius: 16px;
+            border: 1px solid #DDD6FE;
+            text-align: center;
+            box-sizing: border-box;
+            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .zoom-card:hover {
+            transform: translateY(-6px) scale(1.02);
+            box-shadow: 0 15px 30px rgba(139, 92, 246, 0.15) !important;
+            border-color: #A78BFA !important;
+        }
+
+        .zoom-img-container {
+            width: 100%;
+            height: 200px;
+            overflow: hidden;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .zoom-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .zoom-card:hover .zoom-img {
+            transform: scale(1.08);
+        }
+    </style>
+</head>
+
+<body
+    style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif; line-height: 1.6; color: #2D3748; background-color: #ffffff; margin: 0; padding: 0;">
+    <div style="max-width: 900px; margin: 0 auto; padding: 0 20px;">
+
+        <!-- Module Header -->
+        <div
+            style="background-color: white; padding: 40px 0 20px; text-align: center; border-bottom: 1px solid #e5e7eb;">
+            <img src="icon.png" alt="MZ Odoo Tab Icon"
+                style="width: 72px; height: 72px; border-radius: 16px; margin-bottom: 14px; box-shadow: 0 6px 18px rgba(76, 29, 149, 0.18);">
+            <div style="margin-bottom: 14px;">
+                <span
+                    style="display: inline-block; background: linear-gradient(135deg, #4C1D95 0%, #7C3AED 100%); color: #ffffff; padding: 6px 16px; border-radius: 30px; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.6px; box-shadow: 0 4px 12px rgba(76, 29, 149, 0.22); margin: 4px;">&#x1F389;
+                    Premium App &mdash; Now Free!</span>
+                <span
+                    style="display: inline-block; background-color: #FEF3C7; color: #92400E; border: 1.5px solid #F59E0B; padding: 5px 14px; border-radius: 30px; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; margin: 4px;">&#x1F680;
+                    Odoo 17.0 &amp; 19.0 &mdash; Coming Soon!</span>
+            </div>
+            <h1
+                style="font-size: 28px; font-weight: 600; color: #4C1D95; margin-bottom: 10px; line-height: 1.3; margin-top: 0;">
+                MZ Odoo Tab - Chrome-Style Multi-Tab Navigation</h1>
+            <p style="font-size: 18px; color: #B45309; font-weight: 600; margin-bottom: 30px; margin-top: 0;">Open,
+                switch, pin, and organize multiple Odoo 18 screens in browser-style tabs across Community &amp; Enterprise.</p>
+        </div>
+
+        <!-- New Release Highlight Box -->
+        <div
+            style="background: linear-gradient(135deg, #FFFDF5 0%, #FEF2F2 100%); border: 1.5px solid #F59E0B; border-radius: 16px; padding: 24px; margin: 30px 0 10px; box-shadow: 0 4px 15px rgba(245, 158, 11, 0.08);">
+            <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 12px;">
+                <span
+                    style="background-color: #D97706; color: white; padding: 4px 10px; border-radius: 30px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;">&#x1F525;
+                    New v18.0.1.0</span>
+                <span style="font-size: 14px; font-weight: 700; color: #92400E;">Premium App &mdash; Now 100% Free!
+                    Latest Highlights &amp; Features</span>
+            </div>
+            <ul style="margin: 0; padding-left: 20px; color: #78350F; font-size: 14px; line-height: 1.6;">
+                <li style="margin-bottom: 8px;"><strong>&#x1F5C2;&#xFE0F; Multi-Tab Backend Workspace:</strong> Keep
+                    Sales, Purchase, Contacts, Inventory, and Projects open together and switch instantly without losing
+                    filters, group-by, pager, or scroll position.</li>
+                <li style="margin-bottom: 8px;"><strong>&#x2699;&#xFE0F; Per-User Preferences &amp; 4 Dock Positions:</strong>
+                    Enable or hide the tab bar per user and dock it cleanly at the <strong>Bottom</strong>,
+                    <strong>Top</strong>, <strong>Left Side</strong>, or <strong>Right Side</strong>.</li>
+                <li style="margin-bottom: 8px;"><strong>&#x1F6E1;&#xFE0F; Unsaved Draft Protection:</strong> Switch
+                    away from a dirty form without forcing a save &mdash; edits are snapshotted in memory and restored
+                    automatically when you return, with clear amber/red status dots.</li>
+                <li style="margin-bottom: 8px;"><strong>&#x2328;&#xFE0F; Dynamic Alt Keyboard Shortcuts:</strong> Hold
+                    <code>Alt</code> to display unique single-key badges on every tab and jump directly using
+                    <code>Alt + Key</code>.</li>
+                <li style="margin-bottom: 8px;"><strong>&#x1F4CC; Pin, Drag-to-Reorder &amp; Favourites:</strong> Pin
+                    frequent screens as compact icons, reorder tabs smoothly by dragging, and bookmark tabs into your
+                    personal Favourites menu.</li>
+                <li style="margin-bottom: 8px;"><strong>&#x1F3E2; Community &amp; Enterprise Ready:</strong> Automatically
+                    adapts to Odoo 18 Community App List and Enterprise Home Menu &mdash; zero core file modifications,
+                    Odoo.sh ready.</li>
+                <li style="margin-bottom: 0;"><strong>&#x1F680; Odoo 17.0 &amp; 19.0 &mdash; Coming Soon:</strong>
+                    Support for Odoo 17.0 and Odoo 19.0 (Community &amp; Enterprise) is on the way!</li>
+            </ul>
+        </div>
+
+        <!-- Main Hero Section -->
+        <div style="padding: 0; margin: 40px 0;">
+            <div
+                style="background-color: #ffffff; border-radius: 16px; padding: 20px; margin: 20px 0 30px; text-align: center;">
+                <img src="banner.png" alt="MZ Odoo Tab Banner"
+                    style="width: 100%; height: auto; display: block; object-fit: contain; box-shadow: 0 10px 30px rgba(76, 29, 149, 0.15); border-radius: 12px;">
+            </div>
+            <p style="font-size: 18px; color: #2D3748; text-align: left; margin: 0 auto 30px; line-height: 1.7;">
+                Stop juggling dozens of browser windows or losing your place when checking another record.
+                <strong>MZ Odoo Tab</strong> brings a fast, native Chrome-style tab strip right inside your Odoo 18
+                backend &mdash; complete with per-user preferences, flexible dockable positions, unsaved draft safety,
+                keyboard shortcuts, and full Community &amp; Enterprise compatibility.
+            </p>
+            <div
+                style="background-color: #ffffff; border-radius: 16px; padding: 20px; margin: 20px 0 40px; text-align: center;">
+                <img src="screenshot_2_multi_tabs.png" alt="MZ Odoo Tab Live Multi-Tab Backend View"
+                    style="width: 100%; height: auto; display: block; object-fit: contain; box-shadow: 0 10px 30px rgba(76, 29, 149, 0.15); border-radius: 12px;">
+            </div>
+        </div>
+
+        <!-- Core Philosophy -->
+        <h2 style="font-size: 32px; font-weight: 700; color: #4C1D95; margin: 60px 0 40px;">Why Choose MZ Odoo Tab?</h2>
+        <p style="font-size: 16px; color: #2D3748; line-height: 1.8; margin-bottom: 40px; margin-top: 0;">
+            Opening separate browser tabs reloads the entire Odoo web client, wastes memory, and breaks your workflow.
+            <a href="#" style="color: #4C1D95; font-weight: 600;">MZ Odoo Tab</a> is built 100% natively on Odoo 18's
+            OWL 2 services, registries, and QWeb inheritance with zero core edits &mdash; making it lightning-fast,
+            upgrade-safe, and ready to deploy on <strong>Odoo.sh</strong> or self-hosted servers.
+        </p>
+
+        <!-- Core Design Strengths - Card Grid (Soft Lavender Theme) -->
+        <div style="display: table; width: 100%; margin: 40px 0;">
+            <div style="display: table-row;">
+                <div style="display: table-cell; width: 33.33%; padding: 0 15px; vertical-align: top;">
+                    <div
+                        style="background-color: #F3E8FF; padding: 30px; border-radius: 16px; text-align: left; height: 280px; box-sizing: border-box; border: 1px solid #E9D5FF;">
+                        <span style="font-size: 24px; margin-bottom: 20px; display: block;">&#x26A1;</span>
+                        <h4
+                            style="font-size: 18px; font-weight: 600; margin-bottom: 15px; color: #4C1D95; margin-top: 0;">
+                            Instant Tab Switching</h4>
+                        <p style="font-size: 14px; color: #4B5563; line-height: 1.6; margin: 0;">
+                            Switch between Quotations, Invoices, Contacts, and Projects inside one single Odoo session
+                            while preserving search filters, pager state, and scroll positions.
+                        </p>
+                    </div>
+                </div>
+                <div style="display: table-cell; width: 33.33%; padding: 0 15px; vertical-align: top;">
+                    <div
+                        style="background-color: #F3E8FF; padding: 30px; border-radius: 16px; text-align: left; height: 280px; box-sizing: border-box; border: 1px solid #E9D5FF;">
+                        <span style="font-size: 24px; margin-bottom: 20px; display: block;">&#x1F6E1;&#xFE0F;</span>
+                        <h4
+                            style="font-size: 18px; font-weight: 600; margin-bottom: 15px; color: #4C1D95; margin-top: 0;">
+                            Draft &amp; Error Safety</h4>
+                        <p style="font-size: 14px; color: #4B5563; line-height: 1.6; margin: 0;">
+                            Unsaved form edits are safely snapshotted in memory on tab switch and restored on return.
+                            Amber and red indicator dots alert you to pending drafts or save errors.
+                        </p>
+                    </div>
+                </div>
+                <div style="display: table-cell; width: 33.33%; padding: 0 15px; vertical-align: top;">
+                    <div
+                        style="background-color: #F3E8FF; padding: 30px; border-radius: 16px; text-align: left; height: 280px; box-sizing: border-box; border: 1px solid #E9D5FF;">
+                        <span style="font-size: 24px; margin-bottom: 20px; display: block;">&#x1F512;</span>
+                        <h4
+                            style="font-size: 18px; font-weight: 600; margin-bottom: 15px; color: #4C1D95; margin-top: 0;">
+                            Clean Architecture</h4>
+                        <p style="font-size: 14px; color: #4B5563; line-height: 1.6; margin: 0;">
+                            Zero edits to Odoo core files. Uses official <code>patch()</code> APIs and OWL 2 components
+                            for safe deployment on Odoo.sh, Community, and Enterprise.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Key Features - Card Grid (Soft Warm Gold Theme) -->
+        <h2 style="font-size: 32px; font-weight: 700; color: #4C1D95; margin: 60px 0 40px;">Key Features &amp; Benefits
+        </h2>
+
+        <div style="display: table; width: 100%; margin: 40px 0;">
+            <div style="display: table-row;">
+                <div style="display: table-cell; width: 33.33%; padding: 0 15px; vertical-align: top;">
+                    <div
+                        style="background-color: #FEF3C7; padding: 30px; border-radius: 16px; text-align: left; height: 300px; box-sizing: border-box; border: 1px solid #FDE68A;">
+                        <span style="font-size: 24px; margin-bottom: 20px; display: block;">&#x1F5B1;&#xFE0F;</span>
+                        <h4
+                            style="font-size: 18px; font-weight: 600; margin-bottom: 15px; color: #92400E; margin-top: 0;">
+                            Ctrl+Click Open in Tab</h4>
+                        <p style="font-size: 14px; color: #78350F; line-height: 1.6; margin: 0;">
+                            Use <code>Ctrl+Click</code> to open any internal Odoo link in a background tab, or
+                            <code>Ctrl+Shift+Click</code> to switch immediately. External and PDF links stay native.
+                        </p>
+                    </div>
+                </div>
+                <div style="display: table-cell; width: 33.33%; padding: 0 15px; vertical-align: top;">
+                    <div
+                        style="background-color: #FEF3C7; padding: 30px; border-radius: 16px; text-align: left; height: 300px; box-sizing: border-box; border: 1px solid #FDE68A;">
+                        <span style="font-size: 24px; margin-bottom: 20px; display: block;">&#x2B50;</span>
+                        <h4
+                            style="font-size: 18px; font-weight: 600; margin-bottom: 15px; color: #92400E; margin-top: 0;">
+                            Pin &amp; Favourite Tabs</h4>
+                        <p style="font-size: 14px; color: #78350F; line-height: 1.6; margin: 0;">
+                            Pin important tabs as compact icons that survive "Close All", and star frequently visited
+                            screens to access them anytime from the Favourites dropdown.
+                        </p>
+                    </div>
+                </div>
+                <div style="display: table-cell; width: 33.33%; padding: 0 15px; vertical-align: top;">
+                    <div
+                        style="background-color: #FEF3C7; padding: 30px; border-radius: 16px; text-align: left; height: 300px; box-sizing: border-box; border: 1px solid #FDE68A;">
+                        <span style="font-size: 24px; margin-bottom: 20px; display: block;">&#x2328;&#xFE0F;</span>
+                        <h4
+                            style="font-size: 18px; font-weight: 600; margin-bottom: 15px; color: #92400E; margin-top: 0;">
+                            Dynamic Alt Shortcuts</h4>
+                        <p style="font-size: 14px; color: #78350F; line-height: 1.6; margin: 0;">
+                            Every open tab receives a unique single-character shortcut based on its title. Hold
+                            <code>Alt</code> to highlight badges and press the key to jump instantly.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div style="display: table; width: 100%; margin: 40px 0;">
+            <div style="display: table-row;">
+                <div style="display: table-cell; width: 33.33%; padding: 0 15px; vertical-align: top;">
+                    <div
+                        style="background-color: #FEF3C7; padding: 30px; border-radius: 16px; text-align: left; height: 300px; box-sizing: border-box; border: 1px solid #FDE68A;">
+                        <span style="font-size: 24px; margin-bottom: 20px; display: block;">&#x2195;&#xFE0F;</span>
+                        <h4
+                            style="font-size: 18px; font-weight: 600; margin-bottom: 15px; color: #92400E; margin-top: 0;">
+                            Drag-and-Drop Reorder</h4>
+                        <p style="font-size: 14px; color: #78350F; line-height: 1.6; margin: 0;">
+                            Effortlessly drag tabs to organize your workflow. Pinned and unpinned groups stay cleanly
+                            separated, and pressing <code>Esc</code> cancels a drag.
+                        </p>
+                    </div>
+                </div>
+                <div style="display: table-cell; width: 33.33%; padding: 0 15px; vertical-align: top;">
+                    <div
+                        style="background-color: #FEF3C7; padding: 30px; border-radius: 16px; text-align: left; height: 300px; box-sizing: border-box; border: 1px solid #FDE68A;">
+                        <span style="font-size: 24px; margin-bottom: 20px; display: block;">&#x1F48A;</span>
+                        <h4
+                            style="font-size: 18px; font-weight: 600; margin-bottom: 15px; color: #92400E; margin-top: 0;">
+                            Collapsible Floating Pill</h4>
+                        <p style="font-size: 14px; color: #78350F; line-height: 1.6; margin: 0;">
+                            Need maximum screen height? Collapse the entire tab strip into a draggable floating pill
+                            showing the open tab count, and expand it with one click.
+                        </p>
+                    </div>
+                </div>
+                <div style="display: table-cell; width: 33.33%; padding: 0 15px; vertical-align: top;">
+                    <div
+                        style="background-color: #FEF3C7; padding: 30px; border-radius: 16px; text-align: left; height: 300px; box-sizing: border-box; border: 1px solid #FDE68A;">
+                        <span style="font-size: 24px; margin-bottom: 20px; display: block;">&#x1F9E9;</span>
+                        <h4
+                            style="font-size: 18px; font-weight: 600; margin-bottom: 15px; color: #92400E; margin-top: 0;">
+                            Smart Overflow &amp; Errors</h4>
+                        <p style="font-size: 14px; color: #78350F; line-height: 1.6; margin: 0;">
+                            Smooth scroll arrows appear when many tabs are open. Deleted records or access errors render
+                            a friendly in-tab error card with a one-click Close Tab button.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- User Settings & Flexible Dock Positions Highlight Section (Vibrant Purple Theme) -->
+        <div
+            style="position: relative; background-color: #F5F3FF; border: 2px solid #8B5CF6; border-radius: 20px; padding: 50px 30px 40px; margin: 60px 0 40px; box-shadow: 0 8px 25px rgba(139, 92, 246, 0.15);">
+            <div
+                style="position: absolute; top: -15px; left: 50%; transform: translateX(-50%); background-color: #8B5CF6; color: #ffffff; padding: 8px 24px; border-radius: 25px; font-weight: 700; font-size: 16px; box-shadow: 0 4px 15px rgba(139, 92, 246, 0.3);">
+                User Settings &amp; Flexible Dock Positions
+            </div>
+
+            <p style="font-size: 16px; color: #4B5563; line-height: 1.7; margin: 20px 0 30px; text-align: center;">
+                Every user can customize <strong>MZ Odoo Tab</strong> directly from <strong>Preferences &rarr; Browser
+                    Tabs</strong> (or from the User Form) and apply changes live on save &mdash; no page reload needed.
+            </p>
+
+            <!-- User Settings & Positions Showcase Side-by-Side -->
+            <div style="display: table; width: 100%; margin: 0 0 30px;">
+                <div style="display: table-row;">
+                    <div style="display: table-cell; width: 50%; padding-right: 12px; vertical-align: top;">
+                        <div
+                            style="background-color: #ffffff; padding: 14px; border-radius: 14px; border: 1px solid #DDD6FE; box-shadow: 0 4px 15px rgba(139, 92, 246, 0.1); text-align: center;">
+                            <img src="screenshot_user_settings.png" alt="User Preferences - Browser Tabs Settings"
+                                style="width: 100%; height: auto; border-radius: 8px; display: block;">
+                            <p style="font-size: 13px; color: #4C1D95; font-weight: 600; margin: 10px 0 2px;">Per-User
+                                Preferences Panel</p>
+                            <p style="font-size: 12px; color: #6B7280; margin: 0;">Toggle Show Browser Tabs &amp; pick
+                                your preferred dock position.</p>
+                        </div>
+                    </div>
+                    <div style="display: table-cell; width: 50%; padding-left: 12px; vertical-align: top;">
+                        <div
+                            style="background-color: #ffffff; padding: 14px; border-radius: 14px; border: 1px solid #DDD6FE; box-shadow: 0 4px 15px rgba(139, 92, 246, 0.1); text-align: center;">
+                            <img src="screenshot_positions_views.png" alt="4 Dockable Tab Bar Positions"
+                                style="width: 100%; height: auto; border-radius: 8px; display: block;">
+                            <p style="font-size: 13px; color: #4C1D95; font-weight: 600; margin: 10px 0 2px;">4 Dockable
+                                Views Side-by-Side</p>
+                            <p style="font-size: 12px; color: #6B7280; margin: 0;">Switch seamlessly between Top,
+                                Bottom, Left Side, and Right Side.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div style="display: table; width: 100%;">
+                <div style="display: table-row;">
+                    <div style="display: table-cell; width: 25%; padding: 0 8px; vertical-align: top;">
+                        <div
+                            style="background-color: #ffffff; padding: 20px; border-radius: 16px; text-align: left; min-height: 180px; box-sizing: border-box; border: 1px solid #DDD6FE; box-shadow: 0 4px 15px rgba(139, 92, 246, 0.1);">
+                            <h4
+                                style="font-size: 15px; font-weight: 600; margin-bottom: 10px; color: #7C3AED; margin-top: 0;">
+                                &#x2B07;&#xFE0F; Bottom</h4>
+                            <p style="font-size: 13px; color: #4B5563; line-height: 1.5; margin: 0;">
+                                Default clean horizontal strip docked along the bottom edge, keeping the top navbar
+                                completely uncluttered.
+                            </p>
+                        </div>
+                    </div>
+                    <div style="display: table-cell; width: 25%; padding: 0 8px; vertical-align: top;">
+                        <div
+                            style="background-color: #ffffff; padding: 20px; border-radius: 16px; text-align: left; min-height: 180px; box-sizing: border-box; border: 1px solid #DDD6FE; box-shadow: 0 4px 15px rgba(139, 92, 246, 0.1);">
+                            <h4
+                                style="font-size: 15px; font-weight: 600; margin-bottom: 10px; color: #7C3AED; margin-top: 0;">
+                                &#x2B06;&#xFE0F; Top</h4>
+                            <p style="font-size: 13px; color: #4B5563; line-height: 1.5; margin: 0;">
+                                Familiar Chrome-style placement docked directly beneath the main Odoo purple navigation
+                                bar.
+                            </p>
+                        </div>
+                    </div>
+                    <div style="display: table-cell; width: 25%; padding: 0 8px; vertical-align: top;">
+                        <div
+                            style="background-color: #ffffff; padding: 20px; border-radius: 16px; text-align: left; min-height: 180px; box-sizing: border-box; border: 1px solid #DDD6FE; box-shadow: 0 4px 15px rgba(139, 92, 246, 0.1);">
+                            <h4
+                                style="font-size: 15px; font-weight: 600; margin-bottom: 10px; color: #7C3AED; margin-top: 0;">
+                                &#x2B05;&#xFE0F; Left Side</h4>
+                            <p style="font-size: 13px; color: #4B5563; line-height: 1.5; margin: 0;">
+                                Vertical sidebar strip along the left edge &mdash; ideal for widescreen monitors and
+                                long tab titles.
+                            </p>
+                        </div>
+                    </div>
+                    <div style="display: table-cell; width: 25%; padding: 0 8px; vertical-align: top;">
+                        <div
+                            style="background-color: #ffffff; padding: 20px; border-radius: 16px; text-align: left; min-height: 180px; box-sizing: border-box; border: 1px solid #DDD6FE; box-shadow: 0 4px 15px rgba(139, 92, 246, 0.1);">
+                            <h4
+                                style="font-size: 15px; font-weight: 600; margin-bottom: 10px; color: #7C3AED; margin-top: 0;">
+                                &#x27A1;&#xFE0F; Right Side</h4>
+                            <p style="font-size: 13px; color: #4B5563; line-height: 1.5; margin: 0;">
+                                Vertical sidebar strip docked on the right side so your left navigation space stays
+                                completely open.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Complete Visual Walkthrough -->
+        <h2 style="font-size: 32px; font-weight: 700; color: #4C1D95; margin: 60px 0 40px;">Step-by-Step Walkthrough
+            Screenshots</h2>
+        <p style="font-size: 16px; color: #2D3748; line-height: 1.8; margin-bottom: 40px; margin-top: 0;">
+            Explore real Odoo 18 screenshots showcasing every core interaction inside <strong>MZ Odoo Tab</strong>.
+        </p>
+
+        <div style="width: 100%; margin: 0 auto 40px; text-align: center; font-size: 0; box-sizing: border-box;">
+            <!-- Card 1 -->
+            <div class="zoom-card"
+                style="display: inline-block; width: 47%; margin: 1.5% 1.5% 1.5% 0; vertical-align: top; background-color: #F5F3FF; padding: 20px; border-radius: 16px; border: 1px solid #DDD6FE; box-sizing: border-box; text-align: center; font-size: 14px;">
+                <div class="zoom-img-container"
+                    style="width: 100%; height: 180px; overflow: hidden; border-radius: 8px; margin-bottom: 15px; background: #ffffff; text-align: center; box-shadow: 0 4px 10px rgba(0,0,0,0.06);">
+                    <img src="screenshot_1_home_apps.png" alt="New Tab Home App Grid" class="zoom-img"
+                        style="width: 100%; height: 100%; object-fit: cover;">
+                </div>
+                <div>
+                    <h5 style="font-size: 16px; font-weight: 600; color: #4C1D95; margin: 0 0 8px;">1. New Tab Home Grid
+                    </h5>
+                    <p style="font-size: 13px; color: #4B5563; margin: 0; line-height: 1.5;">Click <code>+</code> to
+                        open the App List (Community) or Home Menu (Enterprise).</p>
+                </div>
+            </div>
+            <!-- Card 2 -->
+            <div class="zoom-card"
+                style="display: inline-block; width: 47%; margin: 1.5% 0 1.5% 1.5%; vertical-align: top; background-color: #F5F3FF; padding: 20px; border-radius: 16px; border: 1px solid #DDD6FE; box-sizing: border-box; text-align: center; font-size: 14px;">
+                <div class="zoom-img-container"
+                    style="width: 100%; height: 180px; overflow: hidden; border-radius: 8px; margin-bottom: 15px; background: #ffffff; text-align: center; box-shadow: 0 4px 10px rgba(0,0,0,0.06);">
+                    <img src="screenshot_2_multi_tabs.png" alt="Multiple Open Tabs" class="zoom-img"
+                        style="width: 100%; height: 100%; object-fit: cover;">
+                </div>
+                <div>
+                    <h5 style="font-size: 16px; font-weight: 600; color: #4C1D95; margin: 0 0 8px;">2. Multi-Tab
+                        Workspace</h5>
+                    <p style="font-size: 13px; color: #4B5563; margin: 0; line-height: 1.5;">Switch between Inbox,
+                        Quotations, Contacts, Inventory, and Projects effortlessly.</p>
+                </div>
+            </div>
+            <!-- Card 3 -->
+            <div class="zoom-card"
+                style="display: inline-block; width: 47%; margin: 1.5% 1.5% 1.5% 0; vertical-align: top; background-color: #F5F3FF; padding: 20px; border-radius: 16px; border: 1px solid #DDD6FE; box-sizing: border-box; text-align: center; font-size: 14px;">
+                <div class="zoom-img-container"
+                    style="width: 100%; height: 180px; overflow: hidden; border-radius: 8px; margin-bottom: 15px; background: #ffffff; text-align: center; box-shadow: 0 4px 10px rgba(0,0,0,0.06);">
+                    <img src="screenshot_3_favorites_menu.png" alt="Favourite Tabs Menu" class="zoom-img"
+                        style="width: 100%; height: 100%; object-fit: cover;">
+                </div>
+                <div>
+                    <h5 style="font-size: 16px; font-weight: 600; color: #4C1D95; margin: 0 0 8px;">3. Favourite Tabs
+                        Menu</h5>
+                    <p style="font-size: 13px; color: #4B5563; margin: 0; line-height: 1.5;">Star tabs to save them into
+                        your personal quick-launch Favourites popover.</p>
+                </div>
+            </div>
+            <!-- Card 4 -->
+            <div class="zoom-card"
+                style="display: inline-block; width: 47%; margin: 1.5% 0 1.5% 1.5%; vertical-align: top; background-color: #F5F3FF; padding: 20px; border-radius: 16px; border: 1px solid #DDD6FE; box-sizing: border-box; text-align: center; font-size: 14px;">
+                <div class="zoom-img-container"
+                    style="width: 100%; height: 180px; overflow: hidden; border-radius: 8px; margin-bottom: 15px; background: #ffffff; text-align: center; box-shadow: 0 4px 10px rgba(0,0,0,0.06);">
+                    <img src="screenshot_4_alt_shortcuts.png" alt="Dynamic Alt Shortcuts" class="zoom-img"
+                        style="width: 100%; height: 100%; object-fit: cover;">
+                </div>
+                <div>
+                    <h5 style="font-size: 16px; font-weight: 600; color: #4C1D95; margin: 0 0 8px;">4. Alt Keyboard
+                        Shortcuts</h5>
+                    <p style="font-size: 13px; color: #4B5563; margin: 0; line-height: 1.5;">Hold <code>Alt</code> to
+                        reveal shortcut keycaps and switch tabs without touching the mouse.</p>
+                </div>
+            </div>
+            <!-- Card 5 -->
+            <div class="zoom-card"
+                style="display: inline-block; width: 47%; margin: 1.5% 1.5% 1.5% 0; vertical-align: top; background-color: #F5F3FF; padding: 20px; border-radius: 16px; border: 1px solid #DDD6FE; box-sizing: border-box; text-align: center; font-size: 14px;">
+                <div class="zoom-img-container"
+                    style="width: 100%; height: 180px; overflow: hidden; border-radius: 8px; margin-bottom: 15px; background: #ffffff; text-align: center; box-shadow: 0 4px 10px rgba(0,0,0,0.06);">
+                    <img src="screenshot_5_unsaved_draft.png" alt="Unsaved Draft Indicator" class="zoom-img"
+                        style="width: 100%; height: 100%; object-fit: cover;">
+                </div>
+                <div>
+                    <h5 style="font-size: 16px; font-weight: 600; color: #4C1D95; margin: 0 0 8px;">5. Unsaved Draft
+                        Indicator</h5>
+                    <p style="font-size: 13px; color: #4B5563; margin: 0; line-height: 1.5;">Amber dirty dots show
+                        preserved unsaved drafts across tab switches.</p>
+                </div>
+            </div>
+            <!-- Card 6 -->
+            <div class="zoom-card"
+                style="display: inline-block; width: 47%; margin: 1.5% 0 1.5% 1.5%; vertical-align: top; background-color: #F5F3FF; padding: 20px; border-radius: 16px; border: 1px solid #DDD6FE; box-sizing: border-box; text-align: center; font-size: 14px;">
+                <div class="zoom-img-container"
+                    style="width: 100%; height: 180px; overflow: hidden; border-radius: 8px; margin-bottom: 15px; background: #ffffff; text-align: center; box-shadow: 0 4px 10px rgba(0,0,0,0.06);">
+                    <img src="screenshot_6_collapsed_pill.png" alt="Collapsed Floating Pill" class="zoom-img"
+                        style="width: 100%; height: 100%; object-fit: cover;">
+                </div>
+                <div>
+                    <h5 style="font-size: 16px; font-weight: 600; color: #4C1D95; margin: 0 0 8px;">6. Collapsed
+                        Floating Pill</h5>
+                    <p style="font-size: 13px; color: #4B5563; margin: 0; line-height: 1.5;">Hide the tab strip into a
+                        compact draggable pill showing your open tab count.</p>
+                </div>
+            </div>
+        </div>
+
+        <div
+            style="background-color: #FEF3C7; padding: 30px; border-radius: 16px; margin: 0 0 40px; border: 1px solid #FDE68A;">
+            <h4 style="font-size: 20px; font-weight: 600; color: #92400E; margin: 0 0 20px; text-align: center;">And
+                Even More Smart Details...</h4>
+            <p style="margin: 0; font-size: 15px; color: #78350F; line-height: 1.8;">
+                <strong style="color: #92400E;">&#x1F4BE; Per-User LocalStorage Scoping:</strong> Open tabs, pinned
+                state, collapsed state, and favourites are scoped cleanly by database and user ID.<br>
+                <strong style="color: #92400E;">&#x1F504; Loading Spinners &amp; Error Recovery:</strong> Active tabs
+                show a live spinner during navigation and display a friendly error card if a record is missing or
+                restricted.<br>
+                <strong style="color: #92400E;">&#x1F9F9; Smart Close All:</strong> Closes all idle unpinned tabs while
+                safely keeping pinned tabs and unsaved drafts intact.<br>
+                <strong style="color: #92400E;">&#x2699;&#xFE0F; Live Preferences Update:</strong> Changing tab
+                visibility or dock position applies immediately upon saving Preferences.
+            </p>
+        </div>
+
+        <!-- Feature Details Tabs -->
+        <h2 style="font-size: 32px; font-weight: 700; color: #4C1D95; margin: 60px 0 40px;">Module Feature Details</h2>
+        <p style="font-size: 16px; color: #2D3748; line-height: 1.8; margin-bottom: 40px; margin-top: 0;">
+            Explore the technical and user-experience features built into <strong>MZ Odoo Tab</strong>.
+        </p>
+
+        <ul role="tablist" class="nav nav-tabs justify-content-center flex-nowrap" data-tabs="tabs"
+            style="border:none; background-color:unset; margin:0 auto; white-space: nowrap;">
+            <li class="nav-item"
+                style="border-top-right-radius:10px; border-top-left-radius:10px; background-color:#F5F3FF; margin-right:8px; border:1px solid #DDD6FE; border-bottom:0"
+                role="presentation">
+                <a href="#nav_spec" data-bs-toggle="tab" class="nav-link show active"
+                    style="text-transform:uppercase; font-weight:600; font-size:13px; letter-spacing:1px; padding:11px 16px; border-top-left-radius:10px; border-top-right-radius:10px; color:#4C1D95; border:1px solid transparent"
+                    role="tab">Navigation</a>
+            </li>
+            <li class="nav-item"
+                style="border-top-right-radius:10px; border-top-left-radius:10px; background-color:#F5F3FF; margin-right:8px; border:1px solid #DDD6FE; border-bottom:0"
+                role="presentation">
+                <a href="#draft_spec" data-bs-toggle="tab" class="nav-link"
+                    style="text-transform:uppercase; font-weight:600; font-size:13px; letter-spacing:1px; padding:11px 16px; border-top-left-radius:10px; border-top-right-radius:10px; color:#4C1D95; border:1px solid transparent"
+                    role="tab">Draft Safety</a>
+            </li>
+            <li class="nav-item"
+                style="border-top-right-radius:10px; border-top-left-radius:10px; background-color:#F5F3FF; margin-right:8px; border:1px solid #DDD6FE; border-bottom:0"
+                role="presentation">
+                <a href="#shortcut_spec" data-bs-toggle="tab" class="nav-link"
+                    style="text-transform:uppercase; font-weight:600; font-size:13px; letter-spacing:1px; padding:11px 16px; border-top-left-radius:10px; border-top-right-radius:10px; color:#4C1D95; border:1px solid transparent"
+                    role="tab">Shortcuts &amp; Pins</a>
+            </li>
+            <li class="nav-item"
+                style="border-top-right-radius:10px; border-top-left-radius:10px; background-color:#F5F3FF; margin-right:8px; border:1px solid #DDD6FE; border-bottom:0"
+                role="presentation">
+                <a href="#settings_spec" data-bs-toggle="tab" class="nav-link"
+                    style="text-transform:uppercase; font-weight:600; font-size:13px; letter-spacing:1px; padding:11px 16px; border-top-left-radius:10px; border-top-right-radius:10px; color:#4C1D95; border:1px solid transparent"
+                    role="tab">User Settings</a>
+            </li>
+            <li class="nav-item"
+                style="border-top-right-radius:10px; border-top-left-radius:10px; background-color:#F5F3FF; margin-right:0; border:1px solid #DDD6FE; border-bottom:0"
+                role="presentation">
+                <a href="#compat_spec" data-bs-toggle="tab" class="nav-link"
+                    style="text-transform:uppercase; font-weight:600; font-size:13px; letter-spacing:1px; padding:11px 16px; border-top-left-radius:10px; border-top-right-radius:10px; color:#4C1D95; border:1px solid transparent"
+                    role="tab">Compatibility</a>
+            </li>
+        </ul>
+
+        <div class="tab-content"
+            style="background-color: #FDF2F8; border-radius: 0 0 20px 20px; padding: 40px; margin: 0 0 40px; border: 1px solid #FBCFE8;">
+
+            <div id="nav_spec" class="tab-pane fade show active" role="tabpanel">
+                <h3 style="font-size: 22px; font-weight: 700; color: #4C1D95; margin-bottom: 20px; margin-top: 0;">
+                    Seamless Multi-Tab Navigation</h3>
+                <p style="color: #2D3748; line-height: 1.7; margin-bottom: 15px; font-size: 16px;">
+                    Keep your full Odoo workspace organized in one single browser window:
+                </p>
+                <ul style="color: #4B5563; line-height: 1.7; margin: 0; padding-left: 20px; font-size: 15px;">
+                    <li><strong>Deduplicated Tabs:</strong> Automatically focuses an existing tab if the same URL is
+                        already open</li>
+                    <li><strong>State Preservation:</strong> Restores filters, group-by, breadcrumbs, URL, and scroll
+                        position</li>
+                    <li><strong>Ctrl+Click / Ctrl+Shift+Click:</strong> Open links in background or foreground tabs</li>
+                    <li><strong>Middle-Click Close:</strong> Close unpinned tabs instantly with the middle mouse button
+                    </li>
+                    <li><strong>Overflow Scroll Controls:</strong> Smooth left/right arrows when many tabs are open</li>
+                </ul>
+            </div>
+
+            <div id="draft_spec" class="tab-pane fade" role="tabpanel">
+                <h3 style="font-size: 22px; font-weight: 700; color: #4C1D95; margin-bottom: 20px; margin-top: 0;">
+                    Zero Data Loss with Draft Snapshotting</h3>
+                <p style="color: #2D3748; line-height: 1.7; margin-bottom: 15px; font-size: 16px;">
+                    Work safely across multiple forms at the same time:
+                </p>
+                <ul style="color: #4B5563; line-height: 1.7; margin: 0; padding-left: 20px; font-size: 15px;">
+                    <li><strong>Scalar &amp; Many2one Snapshots:</strong> Preserves field edits and display names in
+                        memory</li>
+                    <li><strong>One2many / Many2many Commands:</strong> Restores added or edited line items safely</li>
+                    <li><strong>Visual Status Dots:</strong> Amber dot for unsaved drafts; red dot for save errors</li>
+                    <li><strong>Close Safeguard:</strong> Calls <code>clearUncommittedChanges(env)</code> before closing
+                        a tab</li>
+                </ul>
+            </div>
+
+            <div id="shortcut_spec" class="tab-pane fade" role="tabpanel">
+                <h3 style="font-size: 22px; font-weight: 700; color: #4C1D95; margin-bottom: 20px; margin-top: 0;">
+                    Keyboard Speed &amp; Tab Organization</h3>
+                <p style="color: #2D3748; line-height: 1.7; margin-bottom: 15px; font-size: 16px;">
+                    Power-user ergonomics inspired by modern browsers:
+                </p>
+                <ul style="color: #4B5563; line-height: 1.7; margin: 0; padding-left: 20px; font-size: 15px;">
+                    <li><strong>Dynamic <code>Alt</code> Shortcuts:</strong> Unique key per tab derived from its title
+                    </li>
+                    <li><strong>Pin Tabs:</strong> Keep essential screens locked as compact icon-only tabs</li>
+                    <li><strong>Favourites Popover:</strong> Star any screen to reopen it anytime in one click</li>
+                    <li><strong>Compact Overflow Menu:</strong> Automatic ellipsis menu when 4+ tabs are open</li>
+                </ul>
+            </div>
+
+            <div id="settings_spec" class="tab-pane fade" role="tabpanel">
+                <h3 style="font-size: 22px; font-weight: 700; color: #4C1D95; margin-bottom: 20px; margin-top: 0;">
+                    Individual User Preferences</h3>
+                <p style="color: #2D3748; line-height: 1.7; margin-bottom: 15px; font-size: 16px;">
+                    Every internal user controls their own tab bar experience:
+                </p>
+                <ul style="color: #4B5563; line-height: 1.7; margin: 0; padding-left: 20px; font-size: 15px;">
+                    <li><strong>Show Browser Tabs Toggle:</strong> Turn tabs ON or OFF per user (<code>wbt_show_tabs</code>)
+                    </li>
+                    <li><strong>Tab Bar Position Selector:</strong> Choose Bottom, Top, Left Side, or Right Side
+                        (<code>wbt_position</code>)</li>
+                    <li><strong>Accessible in Two Places:</strong> User Preferences popup and Settings &rarr; Users form
+                    </li>
+                    <li><strong>Instant Live Apply:</strong> Updates immediately on save via <code>session_info</code>
+                        and OWL reactivity</li>
+                </ul>
+            </div>
+
+            <div id="compat_spec" class="tab-pane fade" role="tabpanel">
+                <h3 style="font-size: 22px; font-weight: 700; color: #4C1D95; margin-bottom: 20px; margin-top: 0;">
+                    Built for Odoo.sh, Community &amp; Enterprise</h3>
+                <p style="color: #2D3748; line-height: 1.7; margin-bottom: 15px; font-size: 16px;">
+                    Verified clean architecture with minimal dependencies:
+                </p>
+                <ul style="color: #4B5563; line-height: 1.7; margin: 0; padding-left: 20px; font-size: 15px;">
+                    <li><strong>Single Dependency:</strong> Depends only on core <code>web</code> module</li>
+                    <li><strong>Enterprise Home Menu Aware:</strong> Automatically toggles Odoo Enterprise Home Menu
+                    </li>
+                    <li><strong>Community App Grid Included:</strong> Built-in sleek Apps launcher for Odoo Community
+                    </li>
+                    <li><strong>Zero Core Modifications:</strong> Safe for Odoo.sh continuous deployments &amp; updates
+                    </li>
+                    <li><strong>LGPL-3 Licensed (Free):</strong> Premium app available free for Odoo Apps Store &amp;
+                        Odoo.sh</li>
+                </ul>
+            </div>
+
+        </div>
+
+        <!-- Setup Steps -->
+        <h2 style="font-size: 32px; font-weight: 700; color: #4C1D95; margin: 60px 0 40px;">Simple Setup Process</h2>
+        <p style="font-size: 16px; color: #2D3748; line-height: 1.8; margin-bottom: 40px; margin-top: 0;">
+            Deploy <strong>MZ Odoo Tab</strong> on Odoo.sh, self-hosted Community, or Enterprise in under 2 minutes.
+        </p>
+
+        <div style="display: table; width: 100%; margin: 40px 0;">
+            <div style="display: table-row;">
+                <div style="display: table-cell; width: 25%; padding: 0 10px; vertical-align: top;">
+                    <div
+                        style="background-color: #FEF3C7; padding: 25px; border-radius: 16px; text-align: center; height: 220px; box-sizing: border-box; border: 1px solid #FDE68A;">
+                        <div
+                            style="background-color: #92400E; color: white; width: 40px; height: 40px; border-radius: 50%; line-height: 40px; font-weight: 700; margin: 0 auto 15px;">
+                            1</div>
+                        <h4 style="font-size: 16px; font-weight: 600; color: #92400E; margin: 0 0 10px;">Upload</h4>
+                        <p style="font-size: 13px; color: #78350F; line-height: 1.5; margin: 0;">Place the
+                            <code>mz_odoo_tab</code> folder into your custom addons repo or Odoo.sh branch.</p>
+                    </div>
+                </div>
+                <div style="display: table-cell; width: 25%; padding: 0 10px; vertical-align: top;">
+                    <div
+                        style="background-color: #FEF3C7; padding: 25px; border-radius: 16px; text-align: center; height: 220px; box-sizing: border-box; border: 1px solid #FDE68A;">
+                        <div
+                            style="background-color: #92400E; color: white; width: 40px; height: 40px; border-radius: 50%; line-height: 40px; font-weight: 700; margin: 0 auto 15px;">
+                            2</div>
+                        <h4 style="font-size: 16px; font-weight: 600; color: #92400E; margin: 0 0 10px;">Update Apps
+                        </h4>
+                        <p style="font-size: 13px; color: #78350F; line-height: 1.5; margin: 0;">Enable Developer Mode
+                            and click <strong>Update Apps List</strong>.</p>
+                    </div>
+                </div>
+                <div style="display: table-cell; width: 25%; padding: 0 10px; vertical-align: top;">
+                    <div
+                        style="background-color: #FEF3C7; padding: 25px; border-radius: 16px; text-align: center; height: 220px; box-sizing: border-box; border: 1px solid #FDE68A;">
+                        <div
+                            style="background-color: #92400E; color: white; width: 40px; height: 40px; border-radius: 50%; line-height: 40px; font-weight: 700; margin: 0 auto 15px;">
+                            3</div>
+                        <h4 style="font-size: 16px; font-weight: 600; color: #92400E; margin: 0 0 10px;">Install</h4>
+                        <p style="font-size: 13px; color: #78350F; line-height: 1.5; margin: 0;">Search for <strong>MZ
+                                Odoo Tab</strong> and click Install.</p>
+                    </div>
+                </div>
+                <div style="display: table-cell; width: 25%; padding: 0 10px; vertical-align: top;">
+                    <div
+                        style="background-color: #FEF3C7; padding: 25px; border-radius: 16px; text-align: center; height: 220px; box-sizing: border-box; border: 1px solid #FDE68A;">
+                        <div
+                            style="background-color: #92400E; color: white; width: 40px; height: 40px; border-radius: 50%; line-height: 40px; font-weight: 700; margin: 0 auto 15px;">
+                            4</div>
+                        <h4 style="font-size: 16px; font-weight: 600; color: #92400E; margin: 0 0 10px;">Customize</h4>
+                        <p style="font-size: 13px; color: #78350F; line-height: 1.5; margin: 0;">Open Preferences to
+                            toggle visibility or pick Top, Bottom, Left, or Right.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Use Cases & Examples (Soft Warm Rose/Coral Theme) -->
+        <h2 style="font-size: 32px; font-weight: 700; color: #4C1D95; margin: 60px 0 40px;">Use Cases &amp; Examples
+        </h2>
+
+        <div
+            style="background-color: #FFF5F5; padding: 30px; border-radius: 16px; margin-bottom: 30px; text-align: left; border: 1px solid #FED7D7;">
+            <div style="text-align: left; margin-bottom: 20px; font-size: 40px;">&#x1F4BC;</div>
+            <h4
+                style="font-size: 20px; font-weight: 600; color: #9B2C2C; margin-bottom: 5px; margin-top: 0; border-bottom: 3px solid #E53E3E; display: inline-block; padding-bottom: 5px;">
+                Sales &amp; CRM Teams</h4>
+            <p style="color: #2D3748; line-height: 1.8; margin-bottom: 10px; margin-top: 15px;">
+                <strong>Scenario:</strong> Account managers compare quotations while checking customer history and stock
+                availability.<br>
+                With <strong>MZ Odoo Tab</strong>, sales reps can:
+            </p>
+            <ul style="color: #4A5568; line-height: 1.6; margin: 0 0 15px 0; padding-left: 20px;">
+                <li>Keep multiple Quotations, Contacts, and Inventory views open side by side</li>
+                <li>Switch back to a draft order without losing line-item edits</li>
+                <li>Pin their daily Pipeline view for instant one-click access</li>
+            </ul>
+            <p style="color: #9B2C2C; font-weight: 600; margin: 0;">
+                Business Impact: Faster quoting, fewer browser tabs, and zero lost edits during customer calls.
+            </p>
+        </div>
+
+        <div
+            style="background-color: #FFF5F5; padding: 30px; border-radius: 16px; margin-bottom: 30px; text-align: left; border: 1px solid #FED7D7;">
+            <div style="text-align: left; margin-bottom: 20px; font-size: 40px;">&#x1F4CA;</div>
+            <h4
+                style="font-size: 20px; font-weight: 600; color: #9B2C2C; margin-bottom: 5px; margin-top: 0; border-bottom: 3px solid #E53E3E; display: inline-block; padding-bottom: 5px;">
+                Accounting &amp; Purchase Audits</h4>
+            <p style="color: #2D3748; line-height: 1.8; margin-bottom: 10px; margin-top: 15px;">
+                <strong>Scenario:</strong> Accountants cross-check vendor bills against purchase orders and receipts.<br>
+                Finance teams can work cleanly inside a single Odoo session:
+            </p>
+            <ul style="color: #4A5568; line-height: 1.6; margin: 0 0 15px 0; padding-left: 20px;">
+                <li>Ctrl+click each PO or bill to open it in a background tab</li>
+                <li>Jump between records instantly using <code>Alt + Key</code> shortcuts</li>
+                <li>Dock tabs vertically on the Left or Right for wide financial tables</li>
+            </ul>
+            <p style="color: #9B2C2C; font-weight: 600; margin: 0;">
+                Business Impact: Faster reconciliation and smoother audit workflows with lower browser memory usage.
+            </p>
+        </div>
+
+        <!-- Technical Specifications -->
+        <h2 style="font-size: 32px; font-weight: 700; color: #4C1D95; margin: 60px 0 40px;">Technical Specifications
+        </h2>
+
+        <div style="display: table; width: 100%; margin: 40px 0;">
+            <div style="display: table-row;">
+                <div style="display: table-cell; width: 50%; padding-right: 15px; vertical-align: top;">
+                    <div
+                        style="background-color: #F5F3FF; padding: 30px; border-radius: 16px; height: 100%; box-sizing: border-box; border: 1px solid #DDD6FE;">
+                        <h4 style="font-size: 18px; font-weight: 600; color: #4C1D95; margin: 0 0 15px;">Requirements
+                        </h4>
+                        <ul style="color: #4B5563; line-height: 1.7; margin: 0; padding-left: 20px; font-size: 15px;">
+                            <li>Odoo 18.0 (Community &amp; Enterprise)</li>
+                            <li>Odoo 17.0 &amp; 19.0 <em>(Coming Soon)</em></li>
+                            <li>Odoo.sh &amp; Self-Hosted compatible</li>
+                            <li>Depends only on <code>web</code> module</li>
+                            <li>Zero external API or Python packages required</li>
+                        </ul>
+
+                        <h4 style="font-size: 18px; font-weight: 600; color: #4C1D95; margin: 25px 0 15px;">Technical
+                            Name &amp; License</h4>
+                        <ul style="color: #4B5563; line-height: 1.7; margin: 0; padding-left: 20px; font-size: 15px;">
+                            <li>Technical name: <code>mz_odoo_tab</code></li>
+                            <li>Version: <code>18.0.1.0.0</code></li>
+                            <li>License: <code>LGPL-3</code> (Free)</li>
+                        </ul>
+                    </div>
+                </div>
+                <div style="display: table-cell; width: 50%; padding-left: 15px; vertical-align: top;">
+                    <div
+                        style="background-color: #F5F3FF; padding: 30px; border-radius: 16px; height: 100%; box-sizing: border-box; border: 1px solid #DDD6FE;">
+                        <h4 style="font-size: 18px; font-weight: 600; color: #4C1D95; margin: 0 0 15px;">Performance
+                            Features</h4>
+                        <ul style="color: #4B5563; line-height: 1.7; margin: 0; padding-left: 20px; font-size: 15px;">
+                            <li>Single active ActionContainer stack</li>
+                            <li>Lightweight debounced localStorage sync</li>
+                            <li>Pure JSON-serializable draft snapshots</li>
+                            <li>Zero core file modifications</li>
+                        </ul>
+
+                        <h4 style="font-size: 18px; font-weight: 600; color: #4C1D95; margin: 25px 0 15px;">Included
+                            Tests</h4>
+                        <ul style="color: #4B5563; line-height: 1.7; margin: 0; padding-left: 20px; font-size: 15px;">
+                            <li>HOOT unit tests (<code>tab_service.test.js</code>)</li>
+                            <li>Web tour (<code>mz_odoo_tab_phase1_tour</code>)</li>
+                            <li>User-scoped preferences via <code>SELF_WRITEABLE_FIELDS</code></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Call to Action -->
+        <div
+            style="border: 2px solid #4C1D95; color: #2D3748; padding: 40px; border-radius: 16px; text-align: center; margin: 60px 0 40px; background-color: #F5F3FF;">
+            <h2 style="font-size: 28px; font-weight: 700; margin-bottom: 20px; margin-top: 0; color: #4C1D95;">Ready to
+                supercharge your Odoo 18 navigation?</h2>
+            <p style="font-size: 18px; line-height: 1.7; margin-bottom: 30px; margin-top: 0; color: #4B5563;">
+                Upgrade your team's daily productivity with native Chrome-style tabs across both Community and
+                Enterprise.
+            </p>
+            <p style="font-size: 16px; margin: 0; font-style: italic;">
+                For support, custom setups or questions, contact <a style="color:#4C1D95; font-weight: 600;"
+                    href="mailto:minezero24@gmail.com">MineZero</a>.
+            </p>
+        </div>
+
+    </div>
+
+    <!-- Bootstrap JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

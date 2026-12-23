@@ -1,0 +1,172 @@
+.o_wbt_tab {
+    min-width: 84px;
+    max-width: 210px;
+    flex: 1 1 160px;
+    height: 26px;
+    padding: 0 7px;
+    gap: 5px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 0.78rem;
+    color: var(--o-wbt-tab-fg, #495057);
+    background: var(--o-wbt-tab-bg, transparent);
+    border: 1px solid transparent;
+    transition: background-color 0.12s ease, color 0.12s ease, border-color 0.12s ease;
+
+    &:hover {
+        background: var(--o-wbt-tab-hover-bg, rgba(0, 0, 0, 0.06));
+        color: var(--o-wbt-tab-active-fg, #111827);
+
+        .o_wbt_tab_fav {
+            opacity: 0.7;
+        }
+    }
+
+    &:focus-visible {
+        outline: 2px solid var(--o-brand-primary, #714b67);
+        outline-offset: -2px;
+    }
+
+    &.o_wbt_tab_active {
+        background: var(--o-wbt-tab-active-bg, #ffffff);
+        color: var(--o-wbt-tab-active-fg, #111827);
+        border-color: var(--o-wbt-border, #cfd4da);
+        font-weight: 500;
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+        z-index: 1;
+    }
+
+    &.o_wbt_tab_pinned {
+        min-width: 44px;
+        max-width: 44px;
+        flex: 0 0 44px;
+        justify-content: center;
+        padding: 0 4px;
+        gap: 3px;
+    }
+
+    &.o_wbt_tab_dragging {
+        opacity: 0.45;
+    }
+
+    &.o_wbt_tab_drag_over {
+        box-shadow: inset 3px 0 0 var(--o-brand-primary, #714b67);
+    }
+
+    .o_wbt_tab_icon {
+        width: 15px;
+        height: 15px;
+        font-size: 12px;
+
+        .o_wbt_tab_app_img {
+            width: 14px;
+            height: 14px;
+            object-fit: contain;
+            border-radius: 2px;
+        }
+    }
+
+    .o_wbt_tab_title {
+        min-width: 0;
+    }
+
+    .o_wbt_tab_shortcut {
+        padding: 0 4px;
+        height: 15px;
+        line-height: 14px;
+        font-size: 9px;
+        font-weight: 600;
+        border-radius: 3px;
+        background: rgba(0, 0, 0, 0.06);
+        color: var(--o-wbt-tab-fg, #6c757d);
+        border: 1px solid rgba(0, 0, 0, 0.12);
+        transition: background-color 0.1s ease, color 0.1s ease, border-color 0.1s ease;
+
+        &.o_wbt_tab_shortcut_active {
+            background: var(--o-brand-primary, #714b67);
+            color: #ffffff;
+            border-color: var(--o-brand-primary, #714b67);
+            transform: scale(1.06);
+        }
+    }
+
+    .o_wbt_tab_dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+    }
+
+    .o_wbt_tab_dot_error {
+        background-color: #dc3545;
+    }
+
+    .o_wbt_tab_dot_dirty {
+        background-color: #f59e0b;
+    }
+
+    .o_wbt_tab_pin,
+    .o_wbt_tab_fav,
+    .o_wbt_tab_more,
+    .o_wbt_tab_close {
+        width: 16px;
+        height: 16px;
+        border-radius: 4px;
+        color: inherit;
+        background: transparent;
+        border: none;
+        font-size: 11px;
+    }
+
+    .o_wbt_tab_more {
+        opacity: 0.55;
+
+        &:hover {
+            opacity: 1;
+            background: rgba(0, 0, 0, 0.1);
+        }
+    }
+
+    .o_wbt_tab_fav_indicator {
+        font-size: 10px;
+    }
+
+    .o_wbt_tab_pin {
+        opacity: 0.35;
+        transform: rotate(45deg);
+        transition: opacity 0.12s ease, transform 0.12s ease, color 0.12s ease;
+
+        &.o_wbt_tab_pin_active {
+            opacity: 1;
+            transform: rotate(0deg);
+            color: var(--o-brand-primary, #714b67);
+        }
+
+        &:hover {
+            opacity: 1 !important;
+            color: var(--o-brand-primary, #714b67);
+        }
+    }
+
+    .o_wbt_tab_fav {
+        opacity: 0.45;
+
+        &.o_wbt_tab_fav_active {
+            opacity: 1;
+            color: #f59e0b;
+        }
+
+        &:hover {
+            opacity: 1 !important;
+            color: #f59e0b;
+        }
+    }
+
+    .o_wbt_tab_close {
+        opacity: 0.55;
+
+        &:hover {
+            opacity: 1;
+            background: rgba(0, 0, 0, 0.12);
+        }
+    }
+}

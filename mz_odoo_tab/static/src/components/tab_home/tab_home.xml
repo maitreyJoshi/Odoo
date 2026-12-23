@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="mz_odoo_tab.TabHome">
+        <div class="o_wbt_home h-100 overflow-auto p-4 d-flex flex-column align-items-center">
+            <h2 class="h5 text-muted mb-4">Apps</h2>
+            <div class="o_wbt_home_grid d-grid gap-3 w-100" style="max-width: 900px; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));">
+                <t t-foreach="apps" t-as="app" t-key="app.id">
+                    <button type="button"
+                            class="o_wbt_home_app btn btn-light border d-flex flex-column align-items-center justify-content-center p-3 gap-2 text-center"
+                            t-att-data-menu-xmlid="app.xmlid"
+                            t-att-title="app.name"
+                            t-on-click="(ev) => this.onAppClick(app, ev)">
+                        <img t-if="app.webIconData"
+                             t-att-src="app.webIconData"
+                             t-att-alt="app.name"
+                             style="width: 48px; height: 48px; object-fit: contain;"/>
+                        <i t-else="" class="oi oi-apps fa-2x text-primary" aria-hidden="true"/>
+                        <span class="small text-truncate w-100" t-esc="app.name"/>
+                    </button>
+                </t>
+            </div>
+        </div>
+    </t>
+</templates>

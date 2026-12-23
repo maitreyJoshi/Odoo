@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="mz_odoo_tab.TabItem">
+        <div role="tab"
+             draggable="true"
+             t-att-aria-selected="props.isActive ? 'true' : 'false'"
+             t-att-tabindex="props.isActive ? '0' : '-1'"
+             t-att-data-tab-id="props.tab.id"
+             t-att-title="tabTooltip"
+             class="o_wbt_tab d-flex align-items-center flex-shrink-1 position-relative user-select-none"
+             t-att-class="{
+                 'o_wbt_tab_active': props.isActive,
+                 'o_wbt_tab_pinned': props.tab.isPinned,
+                 'o_wbt_tab_error': props.tab.hasSaveError || props.tab.errorState,
+                 'o_wbt_tab_dragging': props.isDragging,
+                 'o_wbt_tab_drag_over': props.isDragOver,
+             }"
+             t-on-click="onClick"
+             t-on-mousedown="onMouseDown"
+             t-on-keydown="onKeyDown"
+             t-on-dragstart="handleDragStart"
+             t-on-dragover="handleDragOver"
+             t-on-drop="handleDrop"
+             t-on-dragend="handleDragEnd">
+            <span class="o_wbt_tab_icon d-flex align-items-center justify-content-center flex-shrink-0">
+                <i t-if="props.tab.isLoading" class="fa fa-spinner fa-spin" aria-hidden="true"/>
+                <img t-elif="props.tab.iconData"
+                     t-att-src="props.tab.iconData"
+                     t-att-alt="props.tab.appName || ''"
+                     class="o_wbt_tab_app_img"/>
+                <i t-else="" t-att-class="props.tab.iconClass || 'oi oi-apps'" aria-hidden="true"/>
+            </span>
+            <span t-if="!props.tab.isPinned"
+                  class="o_wbt_tab_title text-truncate flex-grow-1"
+                  t-esc="props.tab.title"/>
+            <kbd t-if="shortcutLabel and !props.tab.isPinned and (!props.compactActions or props.altPressed)"
+                 class="o_wbt_tab_shortcut flex-shrink-0"
+                 t-att-class="{'o_wbt_tab_shortcut_active': props.altPressed}"
+                 t-att-title="'Alt+' + shortcutLabel"
+                 t-esc="shortcutLabel"/>
+            <span t-if="props.tab.hasSaveError"
+                  class="o_wbt_tab_dot o_wbt_tab_dot_error flex-shrink-0"
+                  title="Unsaved changes or save error"
+                  aria-label="Save error"/>
+            <span t-elif="props.tab.isDirty"
+                  class="o_wbt_tab_dot o_wbt_tab_dot_dirty flex-shrink-0"
+                  title="Unsaved draft saved in tab"
+                  aria-label="Unsaved draft"/>
+            <t t-if="props.tab.isPinned">
+                <button type="button"
+                        class="o_wbt_tab_pin o_wbt_tab_pin_active btn btn-sm p-0 d-flex align-items-center justify-content-center flex-shrink-0"
+                        title="Unpin tab"
+                        aria-label="Unpin tab"
+                        t-on-click="onPinClick">
+                    <i class="fa fa-thumb-tack" aria-hidden="true"/>
+                </button>
+            </t>
+            <t t-elif="props.compactActions">
+                <i t-if="props.tab.isFavorite"
+                   class="fa fa-star text-warning o_wbt_tab_fav_indicator flex-shrink-0"
+                   title="Favourite tab"
+                   aria-hidden="true"/>
+                <button type="button"
+                        class="o_wbt_tab_more btn btn-sm p-0 d-flex align-items-center justify-content-center flex-shrink-0"
+                        title="More options (Pin, Favourite, Shortcut)"
+                        aria-label="More tab options"
+                        t-on-click="onMoreClick">
+                    <i class="fa fa-ellipsis-v" aria-hidden="true"/>
+                </button>
+            </t>
+            <t t-else="">
+                <button type="button"
+                        class="o_wbt_tab_pin btn btn-sm p-0 d-flex align-items-center justify-content-center flex-shrink-0"
+                        t-att-class="{'o_wbt_tab_pin_active': props.tab.isPinned}"
+                        t-att-title="props.tab.isPinned ? 'Unpin tab' : 'Pin tab'"
+                        aria-label="Toggle pin tab"
+                        t-on-click="onPinClick">
+                    <i class="fa fa-thumb-tack" aria-hidden="true"/>
+                </button>
+                <button type="button"
+                        class="o_wbt_tab_fav btn btn-sm p-0 d-flex align-items-center justify-content-center flex-shrink-0"
+                        t-att-class="{'o_wbt_tab_fav_active': props.tab.isFavorite}"
+                        t-att-title="props.tab.isFavorite ? 'Remove from favourites' : 'Add to favourites'"
+                        aria-label="Toggle favourite tab"
+                        t-on-click="onFavClick">
+                    <i t-att-class="props.tab.isFavorite ? 'fa fa-star' : 'fa fa-star-o'" aria-hidden="true"/>
+                </button>
+            </t>
+            <button t-if="!props.tab.isPinned"
+                    type="button"
+                    class="o_wbt_tab_close btn btn-sm p-0 d-flex align-items-center justify-content-center flex-shrink-0"
+                    title="Close tab"
+                    aria-label="Close tab"
+                    t-on-click="onCloseClick">
+                <i class="oi oi-close" aria-hidden="true"/>
+            </button>
+        </div>
+    </t>
+</templates>
